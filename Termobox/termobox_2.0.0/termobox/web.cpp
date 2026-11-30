@@ -1,0 +1,664 @@
+#include "web.h"
+#include "types.h"
+#include "storage.h"
+#include "control.h"
+#include "rtc_time.h"
+
+const char INDEX_HTML[] PROGMEM = R"rawliteral(
+<!DOCTYPE html><html><head>
+<meta charset='utf-8'>
+<title>Термобокс ESP32</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:sans-serif;text-align:center;margin:15px;background:#f5f7fa}
+h2{color:#2c3e50;margin-bottom:5px}
+h3{color:#34495e;margin:20px 0 10px}
+div{font-size:1.2em;margin:8px 0}
+#t{color:#e74c3c;font-weight:bold}
+.datetime-box{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:15px;border-radius:8px;margin-bottom:20px;box-shadow:0 4px 6px rgba(0,0,0,0.1)}
+.datetime-time{font-size:2em;font-weight:bold;margin-bottom:5px}
+.datetime-date{font-size:1.1em;opacity:0.9}
+.btn{display:inline-block;margin:15px 5px;padding:10px 20px;background:#3498db;color:white;
+border:none;border-radius:5px;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#2980b9}
+.btn-red{background:#e74c3c}
+.btn-red:hover{background:#c0392b}
+.btn-green{background:#27ae60}
+.btn-green:hover{background:#219a52}
+.btn-blue{background:#3498db}
+.btn-blue:hover{background:#2980b9}
+.btn-orange{background:#f39c12}
+.btn-orange:hover{background:#d68910}
+.status{background:white;padding:15px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.input-group{margin:20px 0}
+.input-group label{display:block;margin-bottom:5px;font-weight:bold}
+.input-group input{padding:10px;font-size:18px;width:120px;text-align:center;border:2px solid #3498db;border-radius:5px}
+.input-group input:focus{outline:none;border-color:#2980b9;box-shadow:0 0 5px rgba(52,152,219,0.5)}
+.msg{margin:10px;padding:10px;border-radius:5px;display:none}
+.msg-success{background:#d4edda;color:#155724}
+.msg-error{background:#f8d7da;color:#721c24}
+.logs-list{background:white;padding:15px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.1);max-height:300px;overflow-y:auto;text-align:left}
+.log-item{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #eee}
+.log-item:last-child{border-bottom:none}
+.log-checkbox{margin-right:10px;width:18px;height:18px}
+.log-name{font-family:monospace;font-size:0.95em;flex:1}
+.log-size{color:#7f8c8d;font-size:0.85em;margin:0 10px}
+.log-actions{display:flex;gap:5px}
+.select-all{margin:10px 0}
+.config-info{background:#e8f5e9;padding:10px;border-radius:5px;margin:10px 0;font-size:0.9em;color:#2e7d32}
+.pid-section{background:white;padding:20px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.1);margin-top:20px;text-align:left}
+.pid-inputs{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.pid-input{display:flex;flex-direction:column;align-items:center}
+.pid-input input{width:80px;text-align:center}
+.file-config{background:#fff3cd}
+.file-config .log-name{color:#856404}
+</style>
+</head><body>
+<h2>Термобокс — статус</h2>
+<div class="datetime-box">
+<div class="datetime-time" id="datetime-time">--:--:--</div>
+<div class="datetime-date" id="datetime-date">--.--.----</div>
+</div>
+<div class="status">
+<div id='c'>Уставка: --°C</div>
+<div id='t'>Температура: --°C</div>
+<div id='h'>Нагреватель: --°C</div>
+<div id='a'>Ошибка: --°C</div>
+</div>
+<div class="input-group">
+<label for="setpoint"> Уставка температуры (°C):</label>
+<input type="number" id="setpoint" step="0.1" min="-20" max="50" value="5.0">
+<br>
+<button class="btn btn-green" onclick="setSetpoint()">Сохранить</button>
+</div>
+<div class="pid-section">
+<h3>Настройки ПИД-регулятора</h3>
+<div class="pid-inputs">
+<div class="pid-input">
+<label for="pid_kp">Kp:</label>
+<input type="number" id="pid_kp" step="0.1" value="100">
+</div>
+<div class="pid-input">
+<label for="pid_ki">Ki:</label>
+<input type="number" id="pid_ki" step="0.01" value="0.4">
+</div>
+<div class="pid-input">
+<label for="pid_kd">Kd:</label>
+<input type="number" id="pid_kd" step="0.1" value="0">
+</div>
+</div>
+<div style="text-align:center;margin-top:15px">
+<button class="btn btn-blue" onclick="setPID()">Применить коэффициенты</button>
+</div>
+</div>
+<h3>Файлы на SD-карте</h3>
+<div class="select-all">
+<label><input type="checkbox" id="selectAll" onchange="toggleAll(this)"> Выбрать все</label>
+<span id="selectedCount" style="margin-left:15px;color:#7f8c8d">(0 выбрано)</span>
+</div>
+<div class="logs-list" id="logsList">
+<div>Загрузка списка...</div>
+</div>
+<div style="margin-top:15px">
+<button class="btn btn-blue" onclick="loadLogs()">🔄 Обновить список</button>
+<button class="btn btn-orange" onclick="downloadSelected()">⬇️ Скачать выбранные</button>
+<button class="btn btn-red" onclick="deleteSelected()">🗑️ Удалить выбранные</button>
+</div>
+<div style="margin-top:30px">
+<a href='/reset_w5500' class='btn btn-red' onclick="return confirm('Перезагрузить W5500?');">🔄 W5500</a>
+<a href='/reset_esp32' class='btn btn-red' onclick="return confirm('Перезагрузить ESP32?');">🔄 ESP32</a>
+</div>
+<script>
+let isEditing = false;
+let logFiles = [];
+const setpointInput = document.getElementById('setpoint');
+setpointInput.addEventListener('focus', () => { isEditing = true; });
+setpointInput.addEventListener('blur', () => { isEditing = false; });
+const u=()=>fetch('/data').then(r=>r.json()).then(d=>{
+document.getElementById('c').innerText='Уставка: '+d.c.toFixed(1)+'°C';
+document.getElementById('t').innerText='Температура: '+d.t.toFixed(1)+'°C';
+document.getElementById('h').innerText='Нагреватель: '+d.h.toFixed(1)+'°C';
+document.getElementById('a').innerText='Ошибка: '+(d.a>=0?'+':'')+d.a.toFixed(1)+'°C';
+if (!isEditing) setpointInput.value = d.c.toFixed(1);
+}).catch(()=>document.body.innerHTML='<h2>⚠️ Связь потеряна</h2>');
+const loadPID=()=>fetch('/pid').then(r=>r.json()).then(d=>{
+document.getElementById('pid_kp').value=d.kp;
+document.getElementById('pid_ki').value=d.ki;
+document.getElementById('pid_kd').value=d.kd;
+}).catch(e=>console.log("PID load error:",e));
+const updateDateTime=()=>fetch('/datetime').then(r=>r.json()).then(d=>{
+document.getElementById('datetime-time').innerText=d.time;
+document.getElementById('datetime-date').innerText=d.date;
+}).catch(e=>{
+console.log("DateTime error:",e);
+});
+const setSetpoint=()=>{
+const val=parseFloat(setpointInput.value);
+if(isNaN(val)||val<-20||val>50){
+showMessage('❌ Температура должна быть от -20 до 50°C','error');
+return;
+}
+fetch('/setpoint?value='+val)
+.then(r=>r.text())
+.then(d=>{
+if(d.includes('OK')){
+showMessage('✅ Уставка установлена: '+val+'°C','success');
+isEditing = false;
+u();
+}else{
+showMessage('❌ Ошибка установки','error');
+}
+})
+.catch(()=>showMessage('❌ Ошибка связи','error'));
+};
+const setPID=()=>{
+const kp=parseFloat(document.getElementById('pid_kp').value);
+const ki=parseFloat(document.getElementById('pid_ki').value);
+const kd=parseFloat(document.getElementById('pid_kd').value);
+if(isNaN(kp)||isNaN(ki)||isNaN(kd)){
+showMessage('❌ Все коэффициенты должны быть числами','error');
+return;
+}
+fetch('/pid?kp='+kp+'&ki='+ki+'&kd='+kd)
+.then(r=>r.text())
+.then(d=>{
+if(d.includes('OK')){
+showMessage('✅ Коэффициенты ПИД обновлены','success');
+}else{
+showMessage('❌ Ошибка обновления','error');
+}
+})
+.catch(()=>showMessage('❌ Ошибка связи','error'));
+};
+const loadLogs=()=>{
+fetch('/logs')
+.then(r=>r.json())
+.then(d=>{
+logFiles = d.files || [];
+const list=document.getElementById('logsList');
+const countEl=document.getElementById('selectedCount');
+if(d.error){
+list.innerHTML='<div style="color:#e74c3c">❌ Ошибка: '+d.error+'</div>';
+countEl.innerText='(0 выбрано)';
+return;
+}
+if(logFiles.length===0){
+list.innerHTML='<div>📭 Нет файлов</div>';
+countEl.innerText='(0 выбрано)';
+return;
+}
+let html='';
+logFiles.forEach((f, idx)=>{
+const sizeKB=(f.size/1024).toFixed(1);
+const isConfig=f.name==='config.json';
+const icon=isConfig?'⚙️':'📄';
+const configClass=isConfig?'file-config':'';
+const canDelete=!isConfig;
+html+=`<div class="log-item ${configClass}">
+${canDelete?'<input type="checkbox" class="log-checkbox" data-name="'+f.name+'" onchange="updateCount()">':'<span style="width:18px;margin-right:10px">🔒</span>'}
+<span class="log-name">${icon} ${f.name}</span>
+<span class="log-size">${sizeKB} KB</span>
+<div class="log-actions">
+<a href="/download?file=${encodeURIComponent(f.name)}" class="btn btn-blue" style="margin:0;padding:5px 12px;font-size:14px">⬇️</a>
+${canDelete?'<button class="btn btn-red" style="margin:0;padding:5px 12px;font-size:14px" onclick="deleteFile(\''+f.name+'\')">🗑️</button>':''}
+</div>
+</div>`;
+});
+list.innerHTML=html;
+updateCount();
+})
+.catch(e=>{
+document.getElementById('logsList').innerHTML='<div style="color:#e74c3c">❌ Ошибка загрузки списка</div>';
+document.getElementById('selectedCount').innerText='(0 выбрано)';
+console.log("Logs error:",e);
+});
+};
+const deleteFile=(name)=>{
+if(!confirm(`Удалить файл ${name}?`)){
+return;
+}
+fetch('/delete?file='+encodeURIComponent(name))
+.then(r=>r.text())
+.then(d=>{
+if(d.includes('OK')){
+showMessage('✅ Файл удалён','success');
+loadLogs();
+}else{
+showMessage('❌ Ошибка удаления','error');
+}
+})
+.catch(()=>showMessage('❌ Ошибка связи','error'));
+};
+const toggleAll=(chk)=>{
+document.querySelectorAll('.log-checkbox').forEach(cb=>{
+cb.checked = chk.checked;
+});
+updateCount();
+};
+const updateCount=()=>{
+const count = document.querySelectorAll('.log-checkbox:checked').length;
+document.getElementById('selectedCount').innerText=`(${count} выбрано)`;
+};
+const getSelectedFiles=()=>{
+const selected = [];
+document.querySelectorAll('.log-checkbox:checked').forEach(cb=>{
+selected.push(cb.getAttribute('data-name'));
+});
+return selected;
+};
+const deleteSelected=()=>{
+const selected = getSelectedFiles();
+if(selected.length === 0){
+showMessage('⚠️ Выберите файлы для удаления','error');
+return;
+}
+if(!confirm(`Удалить ${selected.length} файл(ов)?`)){
+return;
+}
+showMessage('⏳ Удаление...','success');
+fetch('/bulk-delete', {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify({files: selected})
+})
+.then(r=>r.json())
+.then(d=>{
+if(d.deleted > 0){
+showMessage(`✅ Удалено: ${d.deleted}, Ошибок: ${d.failed}`,'success');
+loadLogs();
+}else{
+showMessage('❌ Ошибка удаления','error');
+}
+})
+.catch(e=>{
+showMessage('❌ Ошибка связи','error');
+console.log("Delete error:",e);
+});
+};
+const downloadSelected=()=>{
+const selected = getSelectedFiles();
+if(selected.length === 0){
+showMessage('⚠️ Выберите файлы для скачивания','error');
+return;
+}
+showMessage(`⏳ Скачивание ${selected.length} файл(ов)...`,'success');
+selected.forEach((name, idx)=>{
+setTimeout(()=>{
+window.open(`/download?file=${encodeURIComponent(name)}`, '_blank');
+}, idx * 500);
+});
+};
+const showMessage=(text,type)=>{
+const msg=document.getElementById('msg');
+msg.innerText=text;
+msg.className='msg msg-'+type;
+msg.style.display='block';
+setTimeout(()=>msg.style.display='none',3000);
+};
+u();
+updateDateTime();
+loadPID();
+loadLogs();
+setInterval(u,2000);
+setInterval(updateDateTime,500);
+setInterval(loadLogs,30000);
+</script>
+</body></html>
+)rawliteral";
+
+void sendProgmem(EthernetClient &client, const char *pgmStr) {
+    char buffer[64];
+    uint16_t i = 0;
+    char c;
+    while ((c = pgm_read_byte(pgmStr++)) != 0) {
+        buffer[i++] = c;
+        if (i == sizeof(buffer) - 1) {
+            buffer[i] = '\0';
+            client.print(buffer);
+            i = 0;
+        }
+    }
+    if (i > 0) {
+        buffer[i] = '\0';
+        client.print(buffer);
+    }
+}
+
+void handleResetW5500(EthernetClient &client) {
+    client.println("HTTP/1.1 200 OK");
+    client.println("Content-Type: text/plain; charset=utf-8");
+    client.println("Connection: close");
+    client.println("Content-Length: 22");
+    client.println();
+    client.println("Перезагрузка W5500...");
+    client.stop();
+    delay(2000);
+    resetEthernetHardware();
+}
+
+void handleResetESP32(EthernetClient &client) {
+    client.println("HTTP/1.1 200 OK");
+    client.println("Content-Type: text/plain; charset=utf-8");
+    client.println("Connection: close");
+    client.println("Content-Length: 25");
+    client.println();
+    client.println("ESP32 перезагрузка...");
+    client.stop();
+    delay(2000);
+    ESP.restart();
+}
+
+void handleSetpoint(EthernetClient &client, String request) {
+    if (xMutex == NULL) {
+        client.println("HTTP/1.1 503 Service Unavailable");
+        client.println("Content-Type: text/plain");
+        client.println("Connection: close");
+        client.println("Content-Length: 25");
+        client.println();
+        client.print("ERROR: System busy");
+        return;
+    }
+    float newValue = 0;
+    bool valid = false;
+    int valuePos = request.indexOf("value=");
+    if (valuePos >= 0) {
+        String valueStr = request.substring(valuePos + 6);
+        int endPos = valueStr.indexOf(' ');
+        if (endPos >= 0) valueStr = valueStr.substring(0, endPos);
+        endPos = valueStr.indexOf('&');
+        if (endPos >= 0) valueStr = valueStr.substring(0, endPos);
+        endPos = valueStr.indexOf('\r');
+        if (endPos >= 0) valueStr = valueStr.substring(0, endPos);
+        endPos = valueStr.indexOf('\n');
+        if (endPos >= 0) valueStr = valueStr.substring(0, endPos);
+        newValue = valueStr.toFloat();
+        if (newValue >= TEMP_MIN && newValue <= TEMP_MAX) {
+            valid = true;
+        }
+    }
+    if (valid && xSemaphoreTake(xMutex, pdMS_TO_TICKS(MUTEX_TIMEOUT_MS)) == pdTRUE) {
+        data.temp_cam_target = newValue;
+        PID.setpoint = newValue;
+        xSemaphoreGive(xMutex);
+        saveConfigToSD();
+        Serial.printf("[WEB] ✅ Setpoint updated: %.1f°C (saved)\n", newValue);
+        String response = "OK: " + String(newValue, 1);
+        client.println("HTTP/1.1 200 OK");
+        client.println("Content-Type: text/plain; charset=utf-8");
+        client.println("Connection: close");
+        client.print("Content-Length: ");
+        client.println(response.length());
+        client.println();
+        client.print(response);
+    } else {
+        String response = "ERROR: Invalid value";
+        client.println("HTTP/1.1 400 Bad Request");
+        client.println("Content-Type: text/plain; charset=utf-8");
+        client.println("Connection: close");
+        client.print("Content-Length: ");
+        client.println(response.length());
+        client.println();
+        client.print(response);
+    }
+}
+
+void handlePID(EthernetClient &client, String request) {
+    if (xMutex == NULL) {
+        client.println("HTTP/1.1 503 Service Unavailable");
+        client.println("Content-Type: text/plain");
+        client.println("Connection: close");
+        client.println("Content-Length: 25");
+        client.println();
+        client.print("ERROR: System busy");
+        return;
+    }
+    if (request.indexOf("kp=") >= 0) {
+        float newKP = 0, newKI = 0, newKD = 0;
+        int kpPos = request.indexOf("kp=");
+        int kiPos = request.indexOf("ki=");
+        int kdPos = request.indexOf("kd=");
+        if (kpPos >= 0) {
+            String val = request.substring(kpPos + 3);
+            int endPos = val.indexOf('&');
+            if (endPos >= 0) val = val.substring(0, endPos);
+            newKP = val.toFloat();
+        }
+        if (kiPos >= 0) {
+            String val = request.substring(kiPos + 3);
+            int endPos = val.indexOf('&');
+            if (endPos >= 0) val = val.substring(0, endPos);
+            newKI = val.toFloat();
+        }
+        if (kdPos >= 0) {
+            String val = request.substring(kdPos + 3);
+            int endPos = val.indexOf('&');
+            if (endPos >= 0) val = val.substring(0, endPos);
+            newKD = val.toFloat();
+        }
+        if (xSemaphoreTake(xMutex, pdMS_TO_TICKS(MUTEX_TIMEOUT_MS)) == pdTRUE) {
+            KP = newKP;
+            KI = newKI;
+            KD = newKD;
+            PID.Kp = KP;
+            PID.Ki = KI;
+            PID.Kd = KD;
+            xSemaphoreGive(xMutex);
+            saveConfigToSD();
+            Serial.printf("[WEB] ✅ PID updated: KP=%.1f, KI=%.2f, KD=%.1f\n", KP, KI, KD);
+            String response = "OK";
+            client.println("HTTP/1.1 200 OK");
+            client.println("Content-Type: text/plain; charset=utf-8");
+            client.println("Connection: close");
+            client.print("Content-Length: ");
+            client.println(response.length());
+            client.println();
+            client.print(response);
+        } else {
+            String response = "ERROR: Mutex timeout";
+            client.println("HTTP/1.1 500 Internal Server Error");
+            client.println("Content-Type: text/plain; charset=utf-8");
+            client.println("Connection: close");
+            client.print("Content-Length: ");
+            client.println(response.length());
+            client.println();
+            client.print(response);
+        }
+    } else {
+        float cKP = 0, cKI = 0, cKD = 0;
+        if (xSemaphoreTake(xMutex, pdMS_TO_TICKS(MUTEX_TIMEOUT_MS)) == pdTRUE) {
+            cKP = KP;
+            cKI = KI;
+            cKD = KD;
+            xSemaphoreGive(xMutex);
+        }
+        char json[64];
+        int len = snprintf(json, sizeof(json), "{\"kp\":%.1f,\"ki\":%.2f,\"kd\":%.1f}", cKP, cKI, cKD);
+        client.println("HTTP/1.1 200 OK");
+        client.println("Content-Type: application/json; charset=utf-8");
+        client.println("Connection: close");
+        client.print("Content-Length: ");
+        client.println(len);
+        client.println();
+        client.print(json);
+    }
+}
+
+void handleData(EthernetClient &client) {
+    if (xMutex == NULL) {
+        client.println("HTTP/1.1 503 Service Unavailable");
+        client.println("Content-Type: text/plain");
+        client.println("Connection: close");
+        client.println("Content-Length: 25");
+        client.println();
+        client.print("ERROR: System busy");
+        return;
+    }
+    float c = 0, t = 0, h = 0, a = 0;
+    if (xSemaphoreTake(xMutex, pdMS_TO_TICKS(MUTEX_TIMEOUT_MS)) == pdTRUE) {
+        c = data.temp_cam_target;
+        t = data.temp_cam_current;
+        h = data.temp_ten_current;
+        a = data.temp_cam_error;
+        xSemaphoreGive(xMutex);
+    }
+    char json[128];
+    int len = snprintf(json, sizeof(json), "{\"c\":%.1f,\"t\":%.1f,\"h\":%.1f,\"a\":%.1f}", c, t, h, a);
+    client.println("HTTP/1.1 200 OK");
+    client.println("Content-Type: application/json; charset=utf-8");
+    client.println("Connection: close");
+    client.print("Content-Length: ");
+    client.println(len);
+    client.println();
+    client.print(json);
+}
+
+void handleDateTime(EthernetClient &client) {
+    String timeStr = get_time();
+    String dateStr = get_date();
+    char json[64];
+    int len = snprintf(json, sizeof(json), "{\"time\":\"%s\",\"date\":\"%s\"}", timeStr.c_str(), dateStr.c_str());
+    client.println("HTTP/1.1 200 OK");
+    client.println("Content-Type: application/json; charset=utf-8");
+    client.println("Connection: close");
+    client.print("Content-Length: ");
+    client.println(len);
+    client.println();
+    client.print(json);
+}
+
+void handleRoot(EthernetClient &client) {
+    size_t len = 0;
+    while (pgm_read_byte(&INDEX_HTML[len]) != 0) len++;
+    client.println("HTTP/1.1 200 OK");
+    client.println("Content-Type: text/html; charset=utf-8");
+    client.println("Connection: close");
+    client.print("Content-Length: ");
+    client.println(len);
+    client.println();
+    sendProgmem(client, INDEX_HTML);
+}
+
+void handleRequest(EthernetClient &client) {
+    client.setTimeout(WEB_TIMEOUT_MS);
+    String request = client.readStringUntil('\n');
+    request.trim();
+    if (request.length() == 0) {
+        return;
+    }
+    webRequestCount++;
+    Serial.printf("[WEB] Request: '%s' (Heap: %u)\n", request.c_str(), esp_get_free_heap_size());
+    if (request.startsWith("GET /reset_w5500")) {
+        handleResetW5500(client);
+    }
+    else if (request.startsWith("GET /reset_esp32")) {
+        handleResetESP32(client);
+    }
+    else if (request.startsWith("GET /setpoint")) {
+        handleSetpoint(client, request);
+    }
+    else if (request.startsWith("GET /pid")) {
+        handlePID(client, request);
+    }
+    else if (request.startsWith("GET /logs")) {
+        handleLogsList(client);
+    }
+    else if (request.startsWith("GET /download")) {
+        handleFileDownload(client, request);
+    }
+    else if (request.startsWith("GET /delete")) {
+        handleFileDelete(client, request);
+    }
+    else if (request.startsWith("POST /bulk-delete")) {
+        handleBulkDelete(client);
+    }
+    else if (request.startsWith("GET /data")) {
+        handleData(client);
+    }
+    else if (request.startsWith("GET /datetime")) {
+        handleDateTime(client);
+    }
+    else if (request.startsWith("GET /") || request.startsWith("GET /?")) {
+        handleRoot(client);
+    }
+    else {
+        client.println("HTTP/1.1 404 Not Found");
+        client.println("Content-Type: text/plain");
+        client.println("Connection: close");
+        client.println();
+        client.println("404 Not Found");
+    }
+}
+
+void resetEthernetHardware() {
+    Serial.println("[ETH] Hardware reset W5500...");
+    #if defined(W5500_RST)
+    pinMode(W5500_RST, OUTPUT);
+    digitalWrite(W5500_RST, LOW);
+    delay(200);
+    digitalWrite(W5500_RST, HIGH);
+    delay(500);
+    #endif
+    digitalWrite(SD_CS, HIGH);
+    delayMicroseconds(10);
+    Ethernet.init(W5500_CS);
+    Ethernet.begin(mac, ip, dns, gateway);
+    delay(500);
+    server.begin();
+    Serial.print("[ETH] New IP: ");
+    Serial.println(Ethernet.localIP());
+    webErrorCount = 0;
+}
+
+void checkEthernetHealth() {
+    IPAddress localIP = Ethernet.localIP();
+    if (localIP[0] == 0) {
+        Serial.println("[ETH] ❌ Link lost! Attempting recovery...");
+        webErrorCount++;
+        if (webErrorCount > 3) {
+            resetEthernetHardware();
+        }
+    }
+}
+
+void webTask(void* pvParameters) {
+    Serial.println("[WEB] Task started");
+    unsigned long lastHealthCheck = 0;
+    while(1) {
+        if (currentTime - lastHealthCheck > 5000) {
+            checkEthernetHealth();
+            lastHealthCheck = currentTime;
+        }
+        if (webForceReset) {
+            Serial.println("[WEB] Force reset requested");
+            resetEthernetHardware();
+            webForceReset = false;
+            vTaskDelay(pdMS_TO_TICKS(100));
+            continue;
+        }
+        EthernetClient client = server.available();
+        if (client) {
+            if (esp_get_free_heap_size() < 10000) {
+                Serial.println("[WEB] ⚠️ Low heap! Skipping request.");
+                client.stop();
+                vTaskDelay(pdMS_TO_TICKS(100));
+                continue;
+            }
+            bool clientHandled = false;
+            try {
+                handleRequest(client);
+                clientHandled = true;
+            } catch (...) {
+                Serial.println("[WEB] ❌ Exception in handleRequest");
+                webErrorCount++;
+            }
+            if (client.connected()) {
+                client.flush();
+                client.stop();
+            }
+            if (!clientHandled) {
+                client.stop();
+            }
+        }
+        vTaskDelay(pdMS_TO_TICKS(TASK_DELAY_MS));
+    }
+}

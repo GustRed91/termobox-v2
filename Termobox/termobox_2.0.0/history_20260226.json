@@ -1,0 +1,1202 @@
+[
+  {
+    "received_at": "2026-02-26T18:41:05.207936",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 789,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:41:17.290628",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 801,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:41:28.406008",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 812,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:41:41.478191",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 824,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:41:53.548810",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 837,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:42:05.626790",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 849,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:42:17.704226",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 861,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:42:29.773218",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 873,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:42:41.845334",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 885,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:42:53.914592",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 897,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:43:05.998460",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 909,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:43:18.077149",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 921,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:43:30.157281",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 933,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:43:42.219083",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 946,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:43:54.283557",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 958,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:44:06.354245",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 970,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:44:18.434325",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 982,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:44:30.504296",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 994,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:44:42.583973",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1006,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:44:54.702467",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1018,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:45:06.789311",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1030,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:45:18.862141",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1042,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:45:30.935240",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1054,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:45:43.008096",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1066,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:45:55.087351",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1078,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:46:07.152210",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1090,
+      "free_heap": 288292,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:46:20.234397",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1103,
+      "free_heap": 288292,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:46:32.306062",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1116,
+      "free_heap": 288292,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:46:44.380048",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1128,
+      "free_heap": 288292,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:46:56.459984",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1140,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:47:09.579519",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1152,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:47:21.658783",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1165,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:47:33.722687",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1177,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:47:45.794427",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1189,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:47:57.864110",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1201,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:48:09.937149",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1213,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:48:22.045053",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1225,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:48:34.123500",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1237,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:48:46.207555",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1250,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:48:58.289977",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1262,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:49:10.393212",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1274,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:49:22.499356",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1286,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:49:34.583941",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1298,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:49:46.647485",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1310,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:49:58.717513",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1322,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:50:10.809464",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1334,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:50:22.882106",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1346,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:50:34.955913",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1358,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:50:47.056167",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1370,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:50:59.166253",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1382,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:51:11.238869",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1395,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:51:23.311740",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1407,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:51:35.430165",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1419,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:51:47.509874",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1431,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:51:59.593570",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1443,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:52:11.682234",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1455,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:52:23.836628",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1467,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:52:35.924381",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1479,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:52:47.993692",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1491,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:53:00.091779",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1503,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:53:12.178903",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1515,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:53:24.258495",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1528,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:53:36.341360",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1540,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:53:48.435063",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1552,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:54:00.543248",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1564,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:54:12.630591",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1576,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T18:54:24.723477",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 1588,
+      "free_heap": 288300,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:15:50.325629",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 4,
+      "free_heap": 288624,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:15:55.336666",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 10,
+      "free_heap": 288444,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:16:08.469311",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 22,
+      "free_heap": 288264,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:16:20.467188",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 35,
+      "free_heap": 288264,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:16:32.526845",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 47,
+      "free_heap": 288264,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:16:44.599639",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 59,
+      "free_heap": 288264,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:16:56.676453",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 71,
+      "free_heap": 288264,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:17:08.740630",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 83,
+      "free_heap": 288264,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:17:21.815066",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 95,
+      "free_heap": 288264,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:17:33.885860",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 108,
+      "free_heap": 288264,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:17:45.954197",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 120,
+      "free_heap": 288264,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:17:58.023300",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 132,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:18:10.098278",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 144,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:18:22.175018",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 156,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:18:34.234138",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 168,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:18:46.310722",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 181,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:18:58.372720",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 193,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:19:10.436247",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 205,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:19:22.511507",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 217,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:19:34.593465",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 229,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:19:46.652958",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 241,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:19:58.719682",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 253,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:20:10.781204",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 265,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:20:22.847614",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 277,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:20:34.918581",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 289,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:20:46.977988",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 301,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:20:59.042680",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 313,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:21:11.104794",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 325,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:21:23.191212",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 337,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:21:35.262546",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 349,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:21:47.329120",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 362,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:21:59.390264",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 374,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  },
+  {
+    "received_at": "2026-02-26T20:22:11.447740",
+    "ip": "192.168.9.72",
+    "data": {
+      "status": "online",
+      "ip": "192.168.9.72",
+      "mac": "16:33:5C:2E:CF:A3",
+      "uptime": 386,
+      "free_heap": 288296,
+      "phy_type": "W5500"
+    }
+  }
+]

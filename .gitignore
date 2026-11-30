@@ -1,0 +1,33 @@
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- PlatformIO / сборки Arduino ----
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+dist/
+
+# ---- Логи и измерения ----
+*.log
+sensor_log.txt
+
+# ---- Бинарные артефакты сборки ----
+*.exe
+*.dll
+*.pdb
+*.map
+
+# ---- Локальная история вложенных git-репозиториев ----
+*.local-backup/
+
+# ---- Служебное ----
+.gh-tmp/
+Thumbs.db
+desktop.ini
+.DS_Store
