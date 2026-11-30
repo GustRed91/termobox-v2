@@ -6,6 +6,8 @@
 
 ## Что нового по сравнению с 2.0/2.1
 
+Подробное сравнение с рабочей прошивкой 2.1 — [docs/CHANGES_v2.2.md](../../docs/CHANGES_v2.2.md).
+
 - Сведены вместе защита ТЭНа (2.0) и обновление по сети `/update` (2.1).
 - Реле питания камер на GPIO15: ручное вкл/выкл, автоматическое включение после
   стабилизации температуры, залипание, перезагрузка импульсом 10 с.
@@ -111,12 +113,13 @@ ArduinoJson, RTClib, GyverPID, Ethernet, Preferences, Update (две после�
 
 ### По USB (115200)
 
-`on`, `off`, `set 35`, `pid 100 0.4 0`, `status`, `version`, `cam`, `cam on`,
-`cam off`, `cam auto`, `cam reboot`, `cam_set tmax 45`, `ten`, `ten_warn 65`,
-`ten_off 70`, `ten_hyst 5`, `ten_avg 55`, `ten_n 100`, `ten_default`,
-`sensors`, `sensor_set cam 28FF...`, `sensor_clear cam`, `sensor_reset`,
-`settime 2026-11-30 12:30:00`, `otapass ПАРОЛЬ`, `heap`, `web_reset`,
-`list_files`, `help`.
+`on`, `off`, `set 35`, `pid 100 0.4 0`, `status`, `version`, `json`,
+`ip 192.168.121.101 [шлюз] [маска]`, `time 2026-11-30 12:30:00`, `cam`,
+`cam on`, `cam off`, `cam auto`, `cam reboot`, `cam_set tmax 45`, `ten`,
+`ten_warn 65`, `ten_off 70`, `ten_hyst 5`, `ten_avg 55`, `ten_n 100`,
+`ten_default`, `sensors`, `sensor_set cam 28FF...`, `sensor_clear cam`,
+`sensor_reset`, `settime 2026-11-30 12:30:00`, `otapass ПАРОЛЬ`, `heap`,
+`web_reset`, `list_files`, `help`.
 
 ## Логика камеры
 

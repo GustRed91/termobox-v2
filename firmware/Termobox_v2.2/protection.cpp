@@ -27,7 +27,9 @@ static int tenCoreState = TEN_OK; // состояние по датчику ТЭ
 static int tenCurState = TEN_OK;  // итоговое состояние с учётом датчика камеры
 
 bool isSensorError(float t) {
-    return t <= SENSOR_ERROR_TEMP + 1.0;
+    // DS18B20: рабочий диапазон -55..+125 °C, -127 — обрыв/сбой.
+    // Заодно отсекаем NaN и неправдоподобные значения.
+    return isnan(t) || t <= -55.0 || t >= 125.0;
 }
 
 static void setDefaults(TenConfig &cfg) {

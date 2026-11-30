@@ -17,6 +17,7 @@
 | `firmware/Termobox_v2.2` | **Актуальная прошивка 2.2** для ESP32-C6: защита ТЭНа, реле камер, назначение датчиков через веб, OTA `/update` |
 | `docs/TESTING_v2.2.md` | Инструкция по проверке прошивки 2.2 и логера |
 | `docs/FLASH_v2.2.md` | Как прошить ESP32-C6: Arduino IDE, библиотеки, USB, OTA |
+| `docs/CHANGES_v2.2.md` | Отличия 2.2 от рабочей прошивки 2.1 |
 | `multimetr` | Python-утилита `ESP32_Monitor` (v1–v3) для обмена с устройством + спецификации PyInstaller |
 | `Esp32-Web-Update` | Библиотека OTA-обновления прошивки через веб-интерфейс |
 | `termocontrol_1.7.0`, `TEST_EthernetOTA_ESP32C6` | Отдельные скетчи: версия 1.7.0 и тест Ethernet/OTA на ESP32-C6 |

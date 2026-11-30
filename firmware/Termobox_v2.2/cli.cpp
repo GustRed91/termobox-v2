@@ -60,6 +60,9 @@ static void printHelp() {
     Serial.println("pid K K K         - коэффициенты ПИД");
     Serial.println("status            - полный статус");
     Serial.println("version           - версия прошивки");
+    Serial.println("json              - все параметры одной строкой JSON");
+    Serial.println("ip A.B.C.D [шлюз] [маска] - сменить IP и перезагрузиться");
+    Serial.println("time ГГГГ-ММ-ДД ЧЧ:ММ:СС - установить часы (как settime)");
     Serial.println("cam               - состояние камеры и реле");
     Serial.println("cam on / cam off  - ручное включение/выключение питания камеры");
     Serial.println("cam auto          - вернуть автоматический режим");
@@ -235,6 +238,27 @@ void handleSerial() {
     }
     else if (cmd == "sensor_reset") {
         sensorResetRoles();
+    }
+    else if (cmd == "json") {
+        Serial.print("JSON ");
+        Serial.println(statusJson());
+    }
+    else if (cmd.startsWith("ip ")) {
+        char a[20] = "", g[20] = "", m[20] = "";
+        int n = sscanf(cmd.c_str() + 3, "%19s %19s %19s", a, g, m);
+        IPAddress nip, ngw = gateway, nmask = subnet;
+        if (n >= 1 && nip.fromString(a) && (n < 2 || ngw.fromString(g)) && (n < 3 || nmask.fromString(m))) {
+            saveNetwork(nip, ngw, nmask);
+            Serial.println("IP сохранён, перезагрузка...");
+            delay(500);
+            ESP.restart();
+        } else {
+            Serial.println("Ошибка. Формат: ip 192.168.121.101 [шлюз] [маска]");
+        }
+    }
+    else if (cmd.startsWith("time ")) {
+        if (set_datetime(cmd.substring(5))) Serial.printf("Часы: %s %s\n", get_date().c_str(), get_time().c_str());
+        else Serial.println("Формат: time 2026-11-30 12:30:00");
     }
     else if (cmd.startsWith("settime ")) {
         if (set_datetime(cmd.substring(8))) Serial.printf("Часы: %s %s\n", get_date().c_str(), get_time().c_str());

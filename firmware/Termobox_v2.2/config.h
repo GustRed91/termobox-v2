@@ -12,6 +12,9 @@
 #define BOX_GW   "192.168.121.1"
 #define BOX_MASK "255.255.255.0"
 #define BOX_MAC  { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED }
+// 1 — MAC из заводского номера ESP32 (у каждой платы свой, как в рабочей прошивке);
+// 0 — использовать BOX_MAC из строки выше.
+#define USE_EFUSE_MAC 1
 
 #define SENSOR_TEN_ADDR { 0x28, 0xEB, 0x73, 0x2, 0x0, 0x2, 0x24, 0x38 }
 #define SENSOR_AMB_ADDR { 0x28, 0xFF, 0xB4, 0x6, 0x33, 0x17, 0x3, 0x4B }

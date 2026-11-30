@@ -28,13 +28,10 @@ void printGraghData(void) {
 }
 
 /**
- * Опрашивает все датчики DS18B20 и обновляет data.
- * Неблокирующий режим: ждём результат только при чтении.
+ * Читает результаты уже запущенного преобразования и обновляет data.
+ * Вызывается из loop() после того, как DS18B20 закончит преобразование.
  */
-void readSensors(void) {
-    sensorsT.requestTemperatures();
-    delay(100);
-
+void readSensorsValues(void) {
     data.temp_cam_current = sensorsT.getTempC(sensor_cam);
     data.temp_ten_current = sensorsT.getTempC(sensor_ten);
     data.temp_box_current = sensorsT.getTempC(sensor_box);
@@ -42,6 +39,16 @@ void readSensors(void) {
     data.temp_cam_error = data.temp_cam_current - data.temp_cam_target;
 
     if (isSensorError(data.temp_cam_current)) sensorFaultCount++;
+}
+
+/**
+ * Блокирующий опрос (резерв): запуск преобразования и чтение через 100 мс.
+ * В основном цикле используется неблокирующая схема в loop().
+ */
+void readSensors(void) {
+    sensorsT.requestTemperatures();
+    delay(100);
+    readSensorsValues();
 }
 
 /**

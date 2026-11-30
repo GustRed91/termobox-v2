@@ -321,6 +321,10 @@ String statusJson() {
     j += ",\"date\":\"" + get_date() + "\",\"time\":\"" + get_time() + "\"";
     j += ",\"up\":" + String(millis() / 1000);
     j += ",\"ip\":\"" + Ethernet.localIP().toString() + "\"";
+    j += ",\"gw\":\"" + gateway.toString() + "\"";
+    j += ",\"mask\":\"" + subnet.toString() + "\"";
+    j += ",\"req\":" + String(webRequestCount);
+    j += ",\"heap\":" + String(esp_get_free_heap_size());
     j += ",\"mac\":\"" + String(macStr) + "\"";
     j += ",\"fw\":\"" FIRMWARE_VERSION "\",\"box_id\":" + String(BOX_ID) + "}";
     return j;

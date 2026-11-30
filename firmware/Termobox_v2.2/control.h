@@ -4,6 +4,7 @@
 #include "config.h"
 
 void readSensors();
+void readSensorsValues();
 void controlStep();
 void printData();
 void printGraghData();

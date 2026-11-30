@@ -37,6 +37,14 @@ IPAddress gateway;
 IPAddress subnet;
 IPAddress dns(8, 8, 8, 8);
 
+// Уникальный MAC из заводского номера ESP32: у каждой платы свой,
+// иначе две платы в одной сети конфликтуют.
+static void makeMac() {
+    uint64_t chip = ESP.getEfuseMac();
+    mac[0] = 0x02;  // локально администрируемый адрес
+    for (int i = 1; i < 6; i++) mac[i] = (chip >> (8 * i)) & 0xFF;
+}
+
 float KP = 100;
 float KI = 0.4;
 float KD = 0;
@@ -56,6 +64,10 @@ static unsigned long lastUpdate = 0;
 static unsigned long lastWrite = 0;
 static DATA_t localData;
 
+// Неблокирующий опрос DS18B20: запускаем преобразование, читаем через 800 мс.
+static bool tempConvPending = false;
+static unsigned long tempConvStart = 0;
+
 // ==================== НАСТРОЙКИ В ПАМЯТИ ПЛАТЫ ====================
 
 void loadSettings() {
@@ -66,9 +78,11 @@ void loadSettings() {
     KI = p.getFloat("ki", 0.4);
     KD = p.getFloat("kd", 0.0);
     pusk = p.getUChar("pusk", 1);
-    // Сетевые настройки из NVS применяем только если их меняли командой /network.
-    // Иначе всегда действует IP из config.h — один адрес на контроллер.
-    if (p.getBool("net_custom", false)) {
+    // Миграция с рабочей прошивки: там состояние регулирования лежало в ключе "on".
+    if (!p.isKey("pusk") && p.isKey("on")) pusk = p.getUChar("on", 1);
+    // Сетевые настройки из NVS применяем, если их меняли командой /network
+    // (или они остались от рабочей прошивки). Иначе действует IP из config.h.
+    if (p.getBool("net_custom", false) || p.isKey("ip")) {
         String s = p.getString("ip", "");
         if (s.length()) ip.fromString(s);
         s = p.getString("gw", "");
@@ -143,6 +157,9 @@ void setup() {
     ip.fromString(BOX_IP);
     gateway.fromString(BOX_GW);
     subnet.fromString(BOX_MASK);
+#if USE_EFUSE_MAC
+    makeMac();
+#endif
 
     loadSettings();
     PID.setLimits(0, 255);
@@ -179,11 +196,19 @@ void setup() {
 void loop() {
     currentTime = millis();
 
-    if (currentTime - lastUpdate >= UPDATE_INTERVAL_TEMP) {
-        readSensors();
+    // Запуск преобразования раз в секунду; чтение — когда DS18B20 закончит,
+    // не блокируя веб-сервер и реле.
+    if (!tempConvPending && currentTime - lastUpdate >= UPDATE_INTERVAL_TEMP) {
+        sensorsT.requestTemperatures();
+        tempConvPending = true;
+        tempConvStart = currentTime;
+        lastUpdate = currentTime;
+    }
+    if (tempConvPending && currentTime - tempConvStart >= 800) {
+        tempConvPending = false;
+        readSensorsValues();
         tenUpdate(data.temp_ten_current, data.temp_cam_current);
         camUpdate();
-        lastUpdate = currentTime;
     }
 
     if (currentTime - lastControl >= UPDATE_INTERVAL_CONTROL) {
