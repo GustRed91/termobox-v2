@@ -1,4 +1,4 @@
-﻿#ifndef MS3D_TERMOBOX_H
+#ifndef MS3D_TERMOBOX_H
 #define MS3D_TERMOBOX_H
 
 #include <QWidget>
@@ -174,9 +174,15 @@ private:
     QLineEdit* m_kpEdit = nullptr;
     QLineEdit* m_kiEdit = nullptr;
     QLineEdit* m_kdEdit = nullptr;
+    QPushButton* m_heaterButton = nullptr;
+    QPushButton* m_cameraButton = nullptr;
+    QPushButton* m_camRebootButton = nullptr;
     QLineEdit* m_netIpEdit = nullptr;
     QLineEdit* m_netGwEdit = nullptr;
     QLineEdit* m_netMaskEdit = nullptr;
+
+    void openSensorsDialog();
+    void refreshCameraButtons();
 
     // ---- USB ----
     termobox::SerialPort m_serial;

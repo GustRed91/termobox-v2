@@ -14,9 +14,18 @@
 | `ServerLogESP32/server_log_esp32.py` | Сервер приёма логов с устройств |
 | `ServerLogESP32/LogCollector` | Программа сбора логов на C# (`LogCollector.cs`) |
 | `ServerLogESP32/LogCollector-cpp` | Библиотека сбора логов на C++ для встраивания в другие программы |
+| `firmware/Termobox_v2.2` | **Актуальная прошивка 2.2** для ESP32-C6: защита ТЭНа, реле камер, назначение датчиков через веб, OTA `/update` |
+| `docs/TESTING_v2.2.md` | Инструкция по проверке прошивки 2.2 и логера |
 | `multimetr` | Python-утилита `ESP32_Monitor` (v1–v3) для обмена с устройством + спецификации PyInstaller |
 | `Esp32-Web-Update` | Библиотека OTA-обновления прошивки через веб-интерфейс |
 | `termocontrol_1.7.0`, `TEST_EthernetOTA_ESP32C6` | Отдельные скетчи: версия 1.7.0 и тест Ethernet/OTA на ESP32-C6 |
+
+## Прошивка 2.2
+
+Актуальная версия — `firmware/Termobox_v2.2` (ESP32-C6 Super Mini, W5500, SD,
+4×DS18B20, RTC, ПИД, защита ТЭНа, реле питания камер на GPIO15, OTA `/update`,
+назначение датчиков через `/sensors`). Сборка и команды — в
+`firmware/Termobox_v2.2/README.md`, проверка — в `docs/TESTING_v2.2.md`.
 
 ## Сборка
 

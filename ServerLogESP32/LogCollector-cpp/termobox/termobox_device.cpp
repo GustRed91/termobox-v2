@@ -139,6 +139,21 @@ std::string Device::resetW5500() { return get("/reset_w5500"); }
 std::string Device::resetEsp32() { return get("/reset_esp32"); }
 std::string Device::listSdFiles() { return get("/logs"); }
 
+std::string Device::cameraStatus() { return get("/camera"); }
+std::string Device::setCameraPower(bool on) { return get(on ? "/camera?on=1" : "/camera?on=0"); }
+std::string Device::setCameraAuto() { return get("/camera?auto=1"); }
+std::string Device::rebootCamera() { return get("/camera?reboot=1"); }
+std::string Device::setCameraParam(const std::string& name, double value) {
+    return get("/camera?" + name + "=" + formatNumber(value));
+}
+
+std::string Device::sensors() { return get("/sensors?format=json"); }
+std::string Device::setSensorRole(const std::string& role, const std::string& addr) {
+    return get("/sensors?set=" + role + "&addr=" + addr);
+}
+std::string Device::clearSensorRole(const std::string& role) { return get("/sensors?clear=" + role); }
+std::string Device::resetSensorRoles() { return get("/sensors?reset=1"); }
+
 std::vector<CommandResult> syncTimeAll(const std::vector<DevicePtr>& devices) {
     std::vector<CommandResult> results;
     for (size_t i = 0; i < devices.size(); ++i)

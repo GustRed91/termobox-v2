@@ -46,6 +46,17 @@ public:
     std::string resetW5500();                                // /reset_w5500
     std::string resetEsp32();                                // /reset_esp32
     std::string listSdFiles();                               // /logs
+    // ---- Камера (прошивка 2.2) ----
+    std::string cameraStatus();                              // /camera
+    std::string setCameraPower(bool on);                     // /camera?on=1|0
+    std::string setCameraAuto();                             // /camera?auto=1
+    std::string rebootCamera();                              // /camera?reboot=1
+    std::string setCameraParam(const std::string& name, double value); // /camera?tmin=...
+    // ---- Датчики (прошивка 2.2) ----
+    std::string sensors();                                   // /sensors?format=json
+    std::string setSensorRole(const std::string& role, const std::string& addr);
+    std::string clearSensorRole(const std::string& role);
+    std::string resetSensorRoles();                          // /sensors?reset=1
     // Любой запрос, например command("/status")
     std::string command(const std::string& pathAndQuery);
 

@@ -1,4 +1,4 @@
-﻿#include "ms3d_termobox.h"
+#include "ms3d_termobox.h"
 
 #include "ms3d_camera.h"   // MSCamera::appRootDir
 
@@ -12,6 +12,9 @@
 #include <QDir>
 #include <QFile>
 #include <QFileDialog>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QFormLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -85,6 +88,9 @@ const ValueColumn kValueColumns[] = {
     { "date", "Дата прибора" }, { "time", "Время прибора" },
     { "c", "Уставка, °C" }, { "t", "T камеры, °C" }, { "h", "T ТЭНа, °C" }, { "a", "Ошибка, °C" },
     { "tb", "T корпуса, °C" }, { "ta", "T окруж., °C" }, { "pid", "Выход ПИД (0-255)" },
+    { "pwm", "ШИМ ТЭНа (0-255)" }, { "ten_state", "Защита ТЭНа" }, { "ten_avg", "T ТЭНа средняя, °C" },
+    { "relay", "Реле камеры" }, { "cam_state", "Камера" }, { "cam_latched", "Камера включена (флаг)" },
+    { "cam_reboots", "Перезагрузок камеры" },
     { "kp", "KP" }, { "ki", "KI" }, { "kd", "KD" }, { "on", "Регулирование" },
     { "fault", "Отказов датчика камеры" }, { "up", "Работает" }, { "ip", "IP прибора" },
     { "mac", "MAC" }, { "fw", "Прошивка" },
@@ -581,23 +587,50 @@ QWidget* MS3D_Termobox::buildControlPanel()
     t->addLayout(row({ lbl("KP:", panel), m_kpEdit, lbl("KI:", panel), m_kiEdit,
         lbl("KD:", panel), m_kdEdit, bPid }));
 
-    // Регулирование и часы
-    auto* bOn = btn(tr("Регулирование ВКЛ"), panel);
-    auto* bOff = btn(tr("Регулирование ВЫКЛ"), panel);
+    // Регулирование, камера, датчики и часы
+    m_heaterButton = btn(tr("ТЭН ВКЛ"), panel);
+    m_cameraButton = btn(tr("Камера ВКЛ"), panel);
+    m_camRebootButton = btn(tr("Перезагрузить камеру"), panel);
+    auto* bSensors = btn(tr("Датчики..."), panel);
     auto* bTime = btn(tr("Время = ПК (этот бокс)"), panel);
     auto* bTimeAll = btn(tr("Время = ПК (все боксы)"), panel);
-    connect(bOn, &QPushButton::clicked, this, [this]() {
-        runCommand(tr("Регулирование ВКЛ"), true, [](termobox::Device& d) { return d.setRegulation(true); });
+    connect(m_heaterButton, &QPushButton::clicked, this, [this]() {
+        const int r = m_grid->currentRow();
+        if (r < 0) { warn(tr("Выберите бокс в таблице.")); return; }
+        QTableWidgetItem* it = m_grid->item(r, valueColumn("on"));
+        const QString raw = it ? it->data(Qt::UserRole).toString() : QString();
+        const bool on = raw == QStringLiteral("1") || raw == QStringLiteral("true");
+        runCommand(on ? tr("ТЭН ВЫКЛ") : tr("ТЭН ВКЛ"), true,
+            [on](termobox::Device& d) { return d.setRegulation(!on); });
     });
-    connect(bOff, &QPushButton::clicked, this, [this]() {
-        runCommand(tr("Регулирование ВЫКЛ (ТЭН выключен)"), true,
-            [](termobox::Device& d) { return d.setRegulation(false); });
+    connect(m_cameraButton, &QPushButton::clicked, this, [this]() {
+        const int r = m_grid->currentRow();
+        if (r < 0) { warn(tr("Выберите бокс в таблице.")); return; }
+        QTableWidgetItem* cit = m_grid->item(r, valueColumn("relay"));
+        const QString craw = cit ? cit->data(Qt::UserRole).toString() : QString();
+        const bool on = craw == QStringLiteral("1") || craw == QStringLiteral("true");
+        if (!on) {
+            double t = 0;
+            if (tryNum(cellText(m_grid, r, valueColumn("t")), t) && (t < -5.0 || t > 45.0)) {
+                if (!confirm(tr("Температура объектива %1 °C вне рабочего диапазона -5…+45 °C.\n"
+                                "Включить камеру принудительно?").arg(num(t))))
+                    return;
+            }
+        }
+        runCommand(on ? tr("Камера ВЫКЛ") : tr("Камера ВКЛ"), true,
+            [on](termobox::Device& d) { return d.setCameraPower(!on); });
     });
+    connect(m_camRebootButton, &QPushButton::clicked, this, [this]() {
+        if (selectedDevice() && confirm(tr("Перезагрузить камеру импульсом 10 с?")))
+            runCommand(tr("Перезагрузка камеры"), true,
+                [](termobox::Device& d) { return d.rebootCamera(); });
+    });
+    connect(bSensors, &QPushButton::clicked, this, [this]() { openSensorsDialog(); });
     connect(bTime, &QPushButton::clicked, this, [this]() {
         runCommand(tr("Синхронизация часов"), true, [](termobox::Device& d) { return d.syncTime(); });
     });
     connect(bTimeAll, &QPushButton::clicked, this, [this]() { syncAllClocks(); });
-    t->addLayout(row({ bOn, bOff, bTime, bTimeAll }));
+    t->addLayout(row({ m_heaterButton, m_cameraButton, m_camRebootButton, bSensors, bTime, bTimeAll }));
 
     // Смена IP
     m_netIpEdit = new QLineEdit(panel);
@@ -867,6 +900,8 @@ void MS3D_Termobox::setStatus(const termobox::DevicePtr& dev, bool ok, const ter
             }
         }
         m_grid->item(r, ColFirstValue + i)->setText(v);
+        m_grid->item(r, ColFirstValue + i)->setData(Qt::UserRole,
+            it == values.end() ? QString() : QString::fromStdString(it->second));
     }
     const int onCol = valueColumn("on");
     const auto on = values.find("on");
@@ -874,8 +909,10 @@ void MS3D_Termobox::setStatus(const termobox::DevicePtr& dev, bool ok, const ter
         m_grid->item(r, onCol)->setForeground((on->second == "1" || on->second == "true")
             ? kOkColor : kErrColor);
 
-    if (m_grid->currentRow() == r && m_setEdit->text().isEmpty())
-        onSelectDevice();
+    if (m_grid->currentRow() == r) {
+        if (m_setEdit->text().isEmpty()) onSelectDevice();
+        refreshCameraButtons();
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -919,6 +956,86 @@ void MS3D_Termobox::onSelectDevice()
         const QStringList p = m_netIpEdit->text().split('.');
         if (p.size() == 4) m_netGwEdit->setText(QString("%1.%2.%3.1").arg(p[0], p[1], p[2]));
     }
+    refreshCameraButtons();
+}
+
+void MS3D_Termobox::refreshCameraButtons()
+{
+    if (!m_heaterButton) return;
+    const int r = m_grid->currentRow();
+    auto raw = [&](const char* key) -> QString {
+        const int c = valueColumn(key);
+        if (c < 0) return QString();
+        QTableWidgetItem* it = m_grid->item(r, c);
+        return it ? it->data(Qt::UserRole).toString() : QString();
+    };
+    const bool heaterOn = raw("on") == QStringLiteral("1") || raw("on") == QStringLiteral("true");
+    m_heaterButton->setText(heaterOn ? tr("ТЭН ВЫКЛ") : tr("ТЭН ВКЛ"));
+    const bool camOn = raw("relay") == QStringLiteral("1") || raw("relay") == QStringLiteral("true");
+    m_cameraButton->setText(camOn ? tr("Камера ВЫКЛ") : tr("Камера ВКЛ"));
+}
+
+void MS3D_Termobox::openSensorsDialog()
+{
+    const termobox::DevicePtr d = selectedDevice();
+    if (!d) { warn(tr("Выберите бокс в таблице.")); return; }
+
+    termobox::Values v;
+    try {
+        v = termobox::parseFlatJson(d->sensors());
+    } catch (const std::exception& e) {
+        warn(tr("Не удалось прочитать датчики: %1").arg(QString::fromUtf8(e.what())));
+        return;
+    }
+
+    QDialog dlg(this);
+    dlg.setWindowTitle(tr("Датчики: %1").arg(QString::fromStdString(d->name())));
+    auto* form = new QFormLayout(&dlg);
+
+    struct Role { const char* key; const char* title; };
+    const Role roles[] = { { "ten", QT_TR_NOOP("ТЭН") }, { "amb", QT_TR_NOOP("Окружающая") },
+                           { "cam", QT_TR_NOOP("Объектив") }, { "box", QT_TR_NOOP("Корпус") } };
+    QLineEdit* edits[4] = { nullptr, nullptr, nullptr, nullptr };
+    for (int i = 0; i < 4; ++i) {
+        edits[i] = new QLineEdit(QString::fromStdString(termobox::valueOf(v, roles[i].key)), &dlg);
+        form->addRow(tr(roles[i].title) + ":", edits[i]);
+    }
+
+    QString found;
+    int n = QString::fromStdString(termobox::valueOf(v, "count")).toInt();
+    for (int i = 0; i < n && i < 16; ++i) {
+        const QString a = QString::fromStdString(termobox::valueOf(v, "a" + std::to_string(i)));
+        if (a.isEmpty()) continue;
+        found += a + "   " + QString::fromStdString(termobox::valueOf(v, "t" + std::to_string(i))) +
+                 " °C   " + QString::fromStdString(termobox::valueOf(v, "r" + std::to_string(i))) + "\n";
+    }
+    auto* list = new QPlainTextEdit(found, &dlg);
+    list->setReadOnly(true);
+    list->setFixedHeight(110);
+    form->addRow(tr("Найдены на шине:"), list);
+
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg);
+    auto* reset = buttons->addButton(tr("Сбросить к адресам из прошивки"), QDialogButtonBox::ResetRole);
+    connect(buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+    connect(reset, &QPushButton::clicked, this, [this, d]() {
+        runCommand(tr("Сброс датчиков"), true,
+            [](termobox::Device& dev) { return dev.resetSensorRoles(); });
+    });
+    form->addRow(buttons);
+
+    if (dlg.exec() != QDialog::Accepted) return;
+
+    for (int i = 0; i < 4; ++i) {
+        const QString role = QString::fromLatin1(roles[i].key);
+        const QString addr = edits[i]->text().trimmed().toUpper();
+        const QString old = QString::fromStdString(termobox::valueOf(v, roles[i].key)).toUpper();
+        if (addr == old) continue;
+        runCommand(tr("Датчик %1 = %2").arg(tr(roles[i].title), addr), true,
+            [role, addr](termobox::Device& dev) {
+                return dev.setSensorRole(role.toStdString(), addr.toStdString());
+            });
+    }
 }
 
 void MS3D_Termobox::runCommand(const QString& what, bool needV2,
@@ -930,7 +1047,7 @@ void MS3D_Termobox::runCommand(const QString& what, bool needV2,
         return;
     }
     if (needV2 && d->firmware() == termobox::Firmware::Legacy) {
-        warn(tr("Эта команда есть только в прошивке v2. Прошейте бокс прошивкой из папки Termobox_v2."));
+        warn(tr("Эта команда есть только в прошивке 2.2. Прошейте бокс прошивкой из папки firmware/Termobox_v2.2."));
         return;
     }
     const QString prefix = QString("[%1] %2").arg(QString::fromStdString(d->name()), what);
@@ -992,7 +1109,7 @@ void MS3D_Termobox::changeIpOverNetwork()
         return;
     }
     if (d->firmware() == termobox::Firmware::Legacy) {
-        warn(tr("Эта команда есть только в прошивке v2. Прошейте бокс прошивкой из папки Termobox_v2."));
+        warn(tr("Эта команда есть только в прошивке 2.2. Прошейте бокс прошивкой из папки firmware/Termobox_v2.2."));
         return;
     }
     if (!confirm(tr("Бокс %1 получит IP %2 и перезагрузится.\n"

@@ -123,8 +123,11 @@ bool makeDirs(const std::string& path) {
 }
 
 const std::vector<std::string>& Logger::csvColumns() {
-    static const std::vector<std::string> cols = {"timestamp", "date", "time", "c",  "t",  "h",  "a",
-                                                  "tb",        "ta",   "pid",  "kp", "ki", "kd", "on"};
+    static const std::vector<std::string> cols = {
+        "timestamp", "date", "time", "c",  "t",  "h",  "a",  "tb", "ta",
+        "pid", "pwm", "ten_state", "ten_avg", "kp", "ki", "kd", "on",
+        "fault", "relay", "cam_state", "cam_latched", "cam_reboots",
+        "up", "ip", "mac", "fw"};
     return cols;
 }
 
@@ -282,6 +285,14 @@ void Logger::flushPending() {
             }
             char sep;
             std::vector<std::string> cols = readHeader(file, sep);
+            // Файлы старого формата больше не дописываем: переименовываем в .old
+            // и начинаем новый файл с расширенным заголовком.
+            const std::vector<std::string>& want = csvColumns();
+            if (!cols.empty() && cols != want) {
+                std::rename(file.c_str(), (file + ".old").c_str());
+                cols.clear();
+                sep = ',';
+            }
             std::FILE* f = openFile(file, "ab");
             if (!f) {
                 if (!lockedReported_[file]) {
