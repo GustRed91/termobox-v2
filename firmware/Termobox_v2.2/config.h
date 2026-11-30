@@ -49,8 +49,9 @@
 #define RELAY_ACTIVE_HIGH 0   // 0 — реле включается низким уровнем (землёй)
 #define RELAY_INVERT      0   // 1 — инвертировать выход (резерв)
 
-// Второй канал реле (второй вход модуля).
-#define RELAY2_ENABLED    1
+// Второй канал реле управляется другой платой, поэтому наш выход не задействован.
+// Оставляем 0, чтобы не конфликтовать с чужим управляющим сигналом.
+#define RELAY2_ENABLED    0
 #define RELAY2_PIN        GPIO_NUM_14
 #define RELAY2_ACTIVE_HIGH 0
 #define RELAY2_INVERT      0

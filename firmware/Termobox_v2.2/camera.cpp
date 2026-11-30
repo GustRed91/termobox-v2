@@ -90,8 +90,10 @@ void camInit() {
     stableSince = 0;
     timeoutReported = false;
     rebootActive = false;
-    Serial.printf("[КАМЕРА] Реле GPIO%d и GPIO%d выключены, ждём стабилизацию\n",
-                  (int)RELAY_PIN, (int)RELAY2_PIN);
+    Serial.printf("[КАМЕРА] Реле GPIO%d выключено, ждём стабилизацию\n", (int)RELAY_PIN);
+#if RELAY2_ENABLED
+    Serial.printf("[КАМЕРА] Второй канал реле: GPIO%d\n", (int)RELAY2_PIN);
+#endif
 }
 
 void camTick() {
