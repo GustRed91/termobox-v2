@@ -109,6 +109,7 @@ static bool sensorOnBus(const uint8_t* addr) {
         if (!sensorsT.getAddress(a, i)) continue;
         if (memcmp(a, addr, 8) == 0) return true;
     }
+    sensorsT.setWaitForConversion(false);
     return false;
 }
 

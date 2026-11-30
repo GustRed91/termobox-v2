@@ -289,9 +289,13 @@ void Logger::flushPending() {
             // и начинаем новый файл с расширенным заголовком.
             const std::vector<std::string>& want = csvColumns();
             if (!cols.empty() && cols != want) {
-                std::rename(file.c_str(), (file + ".old").c_str());
-                cols.clear();
-                sep = ',';
+                if (std::rename(file.c_str(), (file + ".old").c_str()) == 0) {
+                    cols.clear();
+                    sep = ',';
+                } else {
+                    messages.push_back("Не удалось переименовать старый CSV (закрыт?): " + file +
+                                       ". Новые поля в этот файл не пишутся.");
+                }
             }
             std::FILE* f = openFile(file, "ab");
             if (!f) {
