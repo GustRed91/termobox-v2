@@ -54,7 +54,7 @@
 // ==================== ИНТЕРВАЛЫ ====================
 #define UPDATE_INTERVAL_CONTROL  1000
 #define UPDATE_INTERVAL_SD       5000
-#define UPDATE_INTERVAL_TEMP     2000
+#define UPDATE_INTERVAL_TEMP     1000   // датчики и логика камеры — 1 раз в секунду (1 Гц)
 #define WEB_TIMEOUT_MS           1000
 
 // ==================== УСТАВКА ====================

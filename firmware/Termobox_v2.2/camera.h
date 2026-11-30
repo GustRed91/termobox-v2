@@ -30,7 +30,7 @@ extern CamConfig camCfg;
 
 void camInit();
 void camTick();     // вызывать в каждом loop: отрабатывает импульс перезагрузки
-void camUpdate();   // вызывать раз в 2 с: авто-логика
+void camUpdate();   // вызывать раз в секунду: авто-логика
 
 bool camRelay();          // фактическое состояние реле
 int  camState();          // CamState

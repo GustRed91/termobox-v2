@@ -104,13 +104,15 @@ static bool sensorOnBus(const uint8_t* addr) {
     sensorsT.begin();
     sensorsT.setResolution(12);
     int n = sensorsT.getDeviceCount();
+    bool found = false;
     for (int i = 0; i < n; i++) {
         DeviceAddress a;
         if (!sensorsT.getAddress(a, i)) continue;
-        if (memcmp(a, addr, 8) == 0) return true;
+        if (memcmp(a, addr, 8) == 0) { found = true; break; }
     }
+    // После begin() режим ожидания сбрасывается — возвращаем неблокирующий опрос.
     sensorsT.setWaitForConversion(false);
-    return false;
+    return found;
 }
 
 bool sensorSetRole(const String& role, const String& hexAddr, String& err) {
