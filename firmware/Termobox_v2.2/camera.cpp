@@ -31,11 +31,18 @@ static void setDefaults(CamConfig& c) {
     c.timeout_sec = CAM_DEF_TIMEOUT_SEC;
 }
 
+static int relayLevel(bool on, int activeHigh, int invert) {
+    int level = on ? (activeHigh ? 1 : 0) : (activeHigh ? 0 : 1);
+    if (invert) level = !level;
+    return level;
+}
+
 static void relayWrite(bool on) {
     relayState = on;
-    int level = on ? (RELAY_ACTIVE_HIGH ? 1 : 0) : (RELAY_ACTIVE_HIGH ? 0 : 1);
-    if (RELAY_INVERT) level = !level;
-    digitalWrite(RELAY_PIN, level ? HIGH : LOW);
+    digitalWrite(RELAY_PIN, relayLevel(on, RELAY_ACTIVE_HIGH, RELAY_INVERT) ? HIGH : LOW);
+#if RELAY2_ENABLED
+    digitalWrite(RELAY2_PIN, relayLevel(on, RELAY2_ACTIVE_HIGH, RELAY2_INVERT) ? HIGH : LOW);
+#endif
 }
 
 bool camRelay() { return relayState; }
@@ -72,6 +79,9 @@ const char* camStateText(int s) {
 
 void camInit() {
     pinMode(RELAY_PIN, OUTPUT);
+#if RELAY2_ENABLED
+    pinMode(RELAY2_PIN, OUTPUT);
+#endif
     relayWrite(false);
     latched = false;
     manual = false;
@@ -80,7 +90,8 @@ void camInit() {
     stableSince = 0;
     timeoutReported = false;
     rebootActive = false;
-    Serial.printf("[КАМЕРА] Реле GPIO%d выключено, ждём стабилизацию\n", (int)RELAY_PIN);
+    Serial.printf("[КАМЕРА] Реле GPIO%d и GPIO%d выключены, ждём стабилизацию\n",
+                  (int)RELAY_PIN, (int)RELAY2_PIN);
 }
 
 void camTick() {

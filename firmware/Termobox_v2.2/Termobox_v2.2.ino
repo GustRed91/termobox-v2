@@ -135,6 +135,10 @@ void setup() {
     // Реле и ТЭН — в безопасное состояние до всего остального
     pinMode(RELAY_PIN, OUTPUT);
     digitalWrite(RELAY_PIN, (RELAY_ACTIVE_HIGH ? LOW : HIGH));
+#if RELAY2_ENABLED
+    pinMode(RELAY2_PIN, OUTPUT);
+    digitalWrite(RELAY2_PIN, (RELAY2_ACTIVE_HIGH ? LOW : HIGH));
+#endif
     pinMode(TEN_PIN, OUTPUT);
     digitalWrite(TEN_PIN, LOW);
 

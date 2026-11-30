@@ -44,12 +44,16 @@
 // Нагреватель: ШИМ через MOSFET HW-532
 #define TEN_PIN         GPIO_NUM_20
 
-// Реле питания камер (5 В модуль через NPN, контакт NO)
+// Реле питания камер: два канала, оба NO, управление низким уровнем (0 В = включено).
 #define RELAY_PIN        GPIO_NUM_15
-// 1 — реле включается высоким уровнем на выводе (как в текущем щите)
-#define RELAY_ACTIVE_HIGH 1
-// 1 — инвертировать выход (например, если перейдут на контакт NC)
-#define RELAY_INVERT      0
+#define RELAY_ACTIVE_HIGH 0   // 0 — реле включается низким уровнем (землёй)
+#define RELAY_INVERT      0   // 1 — инвертировать выход (резерв)
+
+// Второй канал реле (второй вход модуля).
+#define RELAY2_ENABLED    1
+#define RELAY2_PIN        GPIO_NUM_14
+#define RELAY2_ACTIVE_HIGH 0
+#define RELAY2_INVERT      0
 
 // ==================== ИНТЕРВАЛЫ ====================
 #define UPDATE_INTERVAL_CONTROL  1000
