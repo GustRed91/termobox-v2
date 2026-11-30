@@ -139,6 +139,8 @@ void setup() {
     digitalWrite(TEN_PIN, LOW);
 
     loadSettings();
+    PID.setLimits(0, 255);
+    PID.setDt(PID_PERIOD_MS);   // период ПИД = 1000 мс (1 Гц)
     tenLoadConfig();
     camLoadConfig();
     sensorCaptureDefaults();
