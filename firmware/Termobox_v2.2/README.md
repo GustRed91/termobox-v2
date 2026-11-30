@@ -47,9 +47,11 @@ ArduinoJson, RTClib, GyverPID, Ethernet, Preferences, Update (две после�
 
 Перед прошивкой:
 
-1. `config.h`: `BOX_ID` = 1 или 2 (от него зависят IP, MAC и адреса датчиков
-   по умолчанию). Коробка 1 — 192.168.121.101, коробка 2 — 192.168.121.112,
-   шлюз 192.168.121.1.
+1. `config.h`: один контроллер — один бокс. В блоке «ЭТОТ КОНТРОЛЛЕР»
+   заданы `BOX_ID`, `BOX_IP`, `BOX_GW`, `BOX_MASK`, `BOX_MAC` и адреса датчиков
+   (`SENSOR_*_ADDR`). В прошивке один IP, второго нет. Для второго бокса
+   замените значения в этом блоке (BOX_ID 2, IP 192.168.121.112, MAC …:EE,
+   адреса датчиков второго бокса).
 2. **Tools → Partition Scheme**: схема с двумя разделами приложения
    («Default 4MB with spiffs»), иначе `/update` не заработает.
 3. USB CDC On Boot → Enabled (если нужен монитор порта через USB).
@@ -102,6 +104,7 @@ ArduinoJson, RTClib, GyverPID, Ethernet, Preferences, Update (две после�
 | `/pid?kp=100&ki=0.4&kd=0` | коэффициенты ПИД |
 | `/settime?dt=2026-11-30T12:30:00` | установить часы |
 | `/network?ip=&gw=&mask=` | сменить IP (перезагрузка) |
+| `/network?default=1` | вернуть IP из `config.h` (сброс сохранённого) |
 | `/update` | страница обновления прошивки |
 | `/logs` | файлы на SD |
 | `/reset_w5500`, `/reset_esp32` | перезапуск модуля/платы |

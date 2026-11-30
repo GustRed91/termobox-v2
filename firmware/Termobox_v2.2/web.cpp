@@ -350,8 +350,22 @@ void handleSetTime(EthernetClient& client, String request) {
 }
 
 void handleNetwork(EthernetClient& client, String request) {
-    IPAddress nip, ngw = gateway, nmask = subnet;
     String v;
+    if (getParam(request, "default", v)) {
+        Preferences p;
+        p.begin("termobox", false);
+        p.remove("net_custom");
+        p.remove("ip");
+        p.remove("gw");
+        p.remove("mask");
+        p.end();
+        sendText(client, 200, "OK: вернётся IP из config.h, перезагрузка");
+        client.stop();
+        delay(1000);
+        ESP.restart();
+        return;
+    }
+    IPAddress nip, ngw = gateway, nmask = subnet;
     if (!getParam(request, "ip", v) || !nip.fromString(v)) {
         sendText(client, 400, "ERR: ip");
         return;

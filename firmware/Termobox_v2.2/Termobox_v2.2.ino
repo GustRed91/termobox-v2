@@ -24,30 +24,17 @@ RTC_DS1307 rtc1307;
 OneWire oneWire(TEMP_PIN_TEN);
 DallasTemperature sensorsT(&oneWire);
 
-// ==================== НАСТРОЙКИ КОРОБОК ====================
-// Адреса датчиков по умолчанию. Их можно переназначить через /sensors
-// или командой sensor_set — тогда используются значения из памяти платы.
-#if BOX_ID == 1
-DeviceAddress sensor_ten = { 0x28, 0xEB, 0x73, 0x2, 0x0, 0x2, 0x24, 0x38 };
-DeviceAddress sensor_amb = { 0x28, 0xFF, 0xB4, 0x6, 0x33, 0x17, 0x3, 0x4B };
-DeviceAddress sensor_cam = { 0x28, 0x9F, 0xEB, 0x9, 0x47, 0x24, 0xB, 0x23 };
-DeviceAddress sensor_box = { 0x28, 0xFF, 0x77, 0x62, 0x40, 0x17, 0x4, 0x31 };
-byte mac[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED };
-IPAddress ip(192, 168, 121, 101);
-#elif BOX_ID == 2
-DeviceAddress sensor_ten = { 0x28, 0x48, 0xDC, 0x01, 0x47, 0x24, 0x0B, 0xAB };
-DeviceAddress sensor_amb = { 0x28, 0xFF, 0xB4, 0x6, 0x33, 0x17, 0x3, 0x4B };
-DeviceAddress sensor_cam = { 0x28, 0xBA, 0x4A, 0x23, 0x47, 0x24, 0x0B, 0xEB };
-DeviceAddress sensor_box = { 0x28, 0xFF, 0x77, 0x62, 0x40, 0x17, 0x4, 0x31 };
-// MAC отличается от коробки 1, иначе в одной сети конфликт
-byte mac[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xEE };
-IPAddress ip(192, 168, 121, 112);
-#else
-#error "BOX_ID в config.h должен быть 1 или 2"
-#endif
-
-IPAddress gateway(192, 168, 121, 1);
-IPAddress subnet(255, 255, 255, 0);
+// ==================== НАСТРОЙКИ ЭТОГО КОНТРОЛЛЕРА ====================
+// Один контроллер — один бокс. IP, MAC и адреса датчиков заданы в config.h
+// одним набором; второго IP в прошивке нет.
+DeviceAddress sensor_ten = SENSOR_TEN_ADDR;
+DeviceAddress sensor_amb = SENSOR_AMB_ADDR;
+DeviceAddress sensor_cam = SENSOR_CAM_ADDR;
+DeviceAddress sensor_box = SENSOR_BOX_ADDR;
+byte mac[] = BOX_MAC;
+IPAddress ip;
+IPAddress gateway;
+IPAddress subnet;
 IPAddress dns(8, 8, 8, 8);
 
 float KP = 100;
@@ -79,12 +66,17 @@ void loadSettings() {
     KI = p.getFloat("ki", 0.4);
     KD = p.getFloat("kd", 0.0);
     pusk = p.getUChar("pusk", 1);
-    String s = p.getString("ip", "");
-    if (s.length()) ip.fromString(s);
-    s = p.getString("gw", "");
-    if (s.length()) gateway.fromString(s);
-    s = p.getString("mask", "");
-    if (s.length()) subnet.fromString(s);
+    // Сетевые настройки из NVS применяем только если их меняли командой /network.
+    // Иначе всегда действует IP из config.h — один адрес на контроллер.
+    if (p.getBool("net_custom", false)) {
+        String s = p.getString("ip", "");
+        if (s.length()) ip.fromString(s);
+        s = p.getString("gw", "");
+        if (s.length()) gateway.fromString(s);
+        s = p.getString("mask", "");
+        if (s.length()) subnet.fromString(s);
+        Serial.println("[НАСТРОЙКИ] Используется IP, сохранённый командой /network");
+    }
     p.end();
 
     if (data.temp_cam_target < TEMP_MIN || data.temp_cam_target > TEMP_MAX) data.temp_cam_target = 35.0;
@@ -102,15 +94,19 @@ void saveSettings() {
     p.putFloat("ki", KI);
     p.putFloat("kd", KD);
     p.putUChar("pusk", pusk);
-    p.putString("ip", ip.toString());
-    p.putString("gw", gateway.toString());
-    p.putString("mask", subnet.toString());
     p.end();
 }
 
 void saveNetwork(IPAddress newIp, IPAddress newGw, IPAddress newMask) {
     ip = newIp; gateway = newGw; subnet = newMask;
-    saveSettings();
+    Preferences p;
+    p.begin("termobox", false);
+    p.putString("ip", ip.toString());
+    p.putString("gw", gateway.toString());
+    p.putString("mask", subnet.toString());
+    p.putBool("net_custom", true);
+    p.end();
+    Serial.printf("[СЕТЬ] Сохранён IP %s (приоритет над config.h)\n", ip.toString().c_str());
 }
 
 void applyPusk(bool on) {
@@ -141,6 +137,12 @@ void setup() {
 #endif
     pinMode(TEN_PIN, OUTPUT);
     digitalWrite(TEN_PIN, LOW);
+
+    // Сетевые настройки этого контроллера из config.h; сохранённые в NVS
+    // (команда /network) имеют приоритет и применяются в loadSettings().
+    ip.fromString(BOX_IP);
+    gateway.fromString(BOX_GW);
+    subnet.fromString(BOX_MASK);
 
     loadSettings();
     PID.setLimits(0, 255);
